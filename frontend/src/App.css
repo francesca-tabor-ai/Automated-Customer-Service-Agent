@@ -607,3 +607,12 @@ body {
   animation: messageGlow 2s infinite;
 }
 
+
+/* Demo mode banner */
+.demo-banner {
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  padding: 4px 8px;
+}
+.ai-message .message-content { white-space: pre-wrap; }

@@ -10,13 +10,15 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import './App.css';
+// Demo mode: answers come from a pre-written fictional knowledge base (no backend / API key).
+import { getDemoResponse } from './demoResponder';
 
 function App() {
   // State to store all messages (both user and AI)
   // Each message has: { text: "message text", sender: "user" or "ai" }
   const [messages, setMessages] = useState([
     {
-      text: "👋 Hello! I'm your Samsung warranty specialist. I can help you with information about Samsung product warranties, repairs, product registration, and support services. How can I assist you today?",
+      text: "👋 Hello! I'm the Brightwell warranty assistant. I can help you with information about Brightwell product warranties, repairs, product registration, and support services. How can I assist you today?",
       sender: "ai"
     }
   ]);
@@ -74,23 +76,8 @@ function App() {
     setIsLoading(true);
 
     try {
-      // Send message to backend API
-      // The backend is running on http://localhost:3001
-      const response = await fetch('http://localhost:3001/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json', // Tell server we're sending JSON
-        },
-        body: JSON.stringify({ message: userMessage }), // Send the message
-      });
-
-      // Check if request was successful
-      if (!response.ok) {
-        throw new Error('Failed to get response from server');
-      }
-
-      // Get the AI's response from the server
-      const data = await response.json();
+      // Demo mode: the original version POSTs to http://localhost:3001/api/chat
+      const data = { response: await getDemoResponse(userMessage) };
 
       // Add AI's response to the chat
       setMessages(prev => [...prev, { text: data.response, sender: 'ai' }]);
@@ -122,7 +109,7 @@ function App() {
       <header className="chat-header">
         <div className="header-content">
           <div className="header-icon">🤖</div>
-          <h1>Samsung Warranty Assistant</h1>
+          <h1>Brightwell Warranty Assistant</h1>
           <div className="header-status">
             <span className="status-dot"></span>
             <span>Online</span>
@@ -194,6 +181,8 @@ function App() {
         {/* Invisible element to scroll to */}
         <div ref={messagesEndRef} />
       </div>
+
+      <div className="demo-banner" role="note">Demo mode — sample data, AI responses are pre-recorded</div>
 
       {/* Input form */}
       <form className="input-form" onSubmit={handleSubmit}>
